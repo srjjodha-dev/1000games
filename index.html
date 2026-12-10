@@ -24,11 +24,31 @@
           <h1 class="hub-title">APEX <span>ARCADE</span></h1>
         </div>
         <div class="hub-actions">
+          <div class="level-pill" title="Arcade Rank">
+            <span class="lvl-badge" id="hubLevel">LVL 1</span>
+            <div class="lvl-track"><div class="lvl-fill" id="hubXpFill"></div></div>
+          </div>
           <button id="btnRandomGame" class="btn-primary small">🎲 RANDOM</button>
           <div class="bank-pill">🪙 <span id="hubCoins">0</span></div>
           <button id="hubMute" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
         </div>
       </header>
+
+      <!-- 3D Cinematic Featured Hero -->
+      <div class="hero-banner" id="heroBanner">
+        <div class="hero-grid-bg"></div>
+        <div class="hero-content">
+          <div class="hero-tag">FEATURED 3D EXPERIENCE • #1</div>
+          <h2 class="hero-title">APEX RUNNER <span>3D</span></h2>
+          <p class="hero-desc">True 3D perspective highway racing with hyper-realistic mouse steering, Nitro boost, hurdles &amp; Garage unlocks.</p>
+          <button id="btnHeroPlay" class="btn-primary">🏎️ LAUNCH 3D RACE</button>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-sun"></div>
+          <div class="hero-road"></div>
+          <div class="hero-car-glow">🏎️</div>
+        </div>
+      </div>
 
       <div class="hub-controls">
         <input id="hubSearch" class="hub-search" type="search" placeholder="Search 1,250+ games (e.g. Drift, SpellBee, SciQuest, 2048, Pong)..." />

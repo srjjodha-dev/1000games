@@ -755,22 +755,23 @@
     ctx.fillRect(0, 0, W, H);
 
     // 3D Atmospheric Road Surface & Neon Curbs
-    const roadGrad = ctx.createLinearGradient(roadLeft, 0, roadLeft + roadWidth, 0);
+    const horizonY = 115;
+    const roadGrad = ctx.createLinearGradient(roadLeft, horizonY, roadLeft + roadWidth, horizonY);
     roadGrad.addColorStop(0, '#0f172a');
     roadGrad.addColorStop(0.5, '#1e293b');
     roadGrad.addColorStop(1, '#0f172a');
     ctx.fillStyle = roadGrad;
-    ctx.fillRect(roadLeft, 0, roadWidth, H);
+    ctx.fillRect(roadLeft, horizonY, roadWidth, H - horizonY);
 
     // Road shoulders (glowing 3D neon curbs)
     ctx.save();
     ctx.shadowBlur = 16;
     ctx.shadowColor = raceCfg.accent || '#00e5ff';
     ctx.fillStyle = raceCfg.accent || '#00e5ff';
-    ctx.fillRect(roadLeft - 5, 0, 5, H);
+    ctx.fillRect(roadLeft - 5, horizonY, 5, H - horizonY);
     ctx.shadowColor = raceCfg.color || '#ff2e63';
     ctx.fillStyle = raceCfg.color || '#ff2e63';
-    ctx.fillRect(roadLeft + roadWidth, 0, 5, H);
+    ctx.fillRect(roadLeft + roadWidth, horizonY, 5, H - horizonY);
     ctx.restore();
 
     // Lane dividers
@@ -781,11 +782,42 @@
     for (let i = 1; i < LANES; i++) {
       const lx = roadLeft + laneWidth * i;
       ctx.beginPath();
-      ctx.moveTo(lx, 0);
+      ctx.moveTo(lx, horizonY);
       ctx.lineTo(lx, H);
       ctx.stroke();
     }
     ctx.setLineDash([]);
+
+    // 3D Synthwave Horizon Sky, Sun & Skyline
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+    skyGrad.addColorStop(0, '#0b0820');
+    skyGrad.addColorStop(1, '#2a104a');
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, W, horizonY);
+
+    ctx.save();
+    ctx.shadowBlur = 28;
+    ctx.shadowColor = '#ff2e63';
+    const sunGrad = ctx.createLinearGradient(0, 18, 0, 96);
+    sunGrad.addColorStop(0, '#ffd166');
+    sunGrad.addColorStop(1, '#ff2e63');
+    ctx.fillStyle = sunGrad;
+    ctx.beginPath();
+    ctx.arc(W / 2, 74, 42, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Distant skyline silhouettes
+    ctx.fillStyle = '#090d1c';
+    const bWidths = [34, 24, 42, 28, 36, 48, 26, 38, 30, 44, 28, 36];
+    let bx = 0;
+    bWidths.forEach((bw, idx) => {
+      const bh = 20 + ((idx * 17) % 34);
+      ctx.fillRect(bx, horizonY - bh, bw - 2, bh);
+      bx += bw;
+    });
+    ctx.fillStyle = raceCfg.accent || '#00e5ff';
+    ctx.fillRect(0, horizonY - 2, W, 2);
 
     if (state === 'menu' && !run.scenery) {
       ctx.restore();

@@ -10,6 +10,9 @@
   const btnNextPage = document.getElementById('btnNextPage');
   const pageInfo = document.getElementById('pageInfo');
   const btnRandomGame = document.getElementById('btnRandomGame');
+  const btnHeroPlay = document.getElementById('btnHeroPlay');
+  const hubLevel = document.getElementById('hubLevel');
+  const hubXpFill = document.getElementById('hubXpFill');
 
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
@@ -103,6 +106,11 @@
     const save = getSave();
     const bests = getBests();
     hubCoins.textContent = save.coins.toLocaleString();
+    const totalXp = save.coins * 4 + Object.values(bests).reduce((a, b) => a + b, 0) + save.bestScore;
+    const lvl = 1 + Math.floor(totalXp / 500);
+    const pct = Math.round(((totalXp % 500) / 500) * 100);
+    if (hubLevel) hubLevel.textContent = `LVL ${lvl}`;
+    if (hubXpFill) hubXpFill.style.width = `${Math.max(8, pct)}%`;
 
     const filtered = getFilteredCatalog();
     const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
@@ -122,7 +130,7 @@
       el.className = 'hub-card';
       el.innerHTML = `
         <div class="hub-card-top">
-          <span class="hub-icon">${g.icon}</span>
+          <span class="hub-icon-medallion">${g.icon}</span>
           <span class="hub-best">BEST ${best.toLocaleString()}</span>
         </div>
         <div class="hub-cat-tag">#${g.num} • ${g.cat}</div>
@@ -286,6 +294,7 @@
     launchGame(g);
   };
 
+  if (btnHeroPlay) btnHeroPlay.onclick = () => launchGame(window.GAME_CATALOG[0]);
   document.getElementById('btnBackHub').onclick = showHub;
   document.getElementById('btnMiniHub').onclick = showHub;
   document.getElementById('btnMiniRetry').onclick = () => activeGameDef && launchGame(activeGameDef);

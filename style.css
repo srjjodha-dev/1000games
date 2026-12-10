@@ -1099,3 +1099,173 @@ button {
   from { transform: translate(0, 0) scale(1); }
   to { transform: translate(40px, -30px) scale(1.12); }
 }
+
+
+/* ==================== CINEMATIC 3D HERO & MEDALLION CARDS ==================== */
+.level-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px 12px;
+}
+
+.lvl-badge {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--green);
+  letter-spacing: 0.08em;
+}
+
+.lvl-track {
+  width: 58px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lvl-fill {
+  height: 100%;
+  width: 30%;
+  background: linear-gradient(90deg, var(--green), var(--accent));
+}
+
+.hero-banner {
+  position: relative;
+  width: min(96vw, 960px);
+  border-radius: 22px;
+  padding: 24px 26px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(135deg, rgba(16, 24, 48, 0.92), rgba(10, 14, 28, 0.96));
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    0 0 40px rgba(0, 229, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 30%, rgba(255, 46, 99, 0.18), transparent 55%),
+              radial-gradient(circle at 20% 80%, rgba(0, 229, 255, 0.16), transparent 55%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+}
+
+.hero-tag {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.hero-title {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+
+.hero-title span {
+  color: var(--accent);
+  text-shadow: 0 0 18px rgba(0, 229, 255, 0.5);
+}
+
+.hero-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.hero-visual {
+  position: relative;
+  width: 210px;
+  height: 130px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1a103d 0%, #0a1124 60%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  perspective: 220px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hero-sun {
+  position: absolute;
+  top: 16px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffd166, #ff2e63);
+  box-shadow: 0 0 28px rgba(255, 46, 99, 0.7);
+}
+
+.hero-road {
+  position: absolute;
+  bottom: -10px;
+  width: 180px;
+  height: 80px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #1e293b 0px,
+    #1e293b 12px,
+    #0f172a 12px,
+    #0f172a 24px
+  );
+  border-left: 3px solid var(--accent);
+  border-right: 3px solid var(--accent-2);
+  transform: rotateX(58deg);
+  animation: heroRoadMove 0.6s linear infinite;
+}
+
+.hero-car-glow {
+  position: relative;
+  z-index: 2;
+  font-size: 38px;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 6px 14px rgba(0, 229, 255, 0.6));
+}
+
+.hub-icon-medallion {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transform: translateZ(20px);
+}
+
+@media (max-width: 640px) {
+  .hero-visual {
+    display: none;
+  }
+}
+
+@keyframes heroRoadMove {
+  from { background-position: 0 0; }
+  to { background-position: 0 24px; }
+}
