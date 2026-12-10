@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>APEX ARCADE — 1,250+ 3D Immersive Games</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 3D Cinematic Ambient Backdrop -->
+    <div class="bg-3d" aria-hidden="true">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="bg-grid-3d"></div>
+      <div class="bg-vignette"></div>
+    </div>
+
+    <!-- 1250-Game Arcade Hub -->
+    <section id="hubScreen" class="hub-screen">
+      <header class="hub-header">
+        <div>
+          <div class="badge-tag">1,250+ GAMES • 3D CINEMATIC ARCADE</div>
+          <h1 class="hub-title">APEX <span>ARCADE</span></h1>
+        </div>
+        <div class="hub-actions">
+          <button id="btnRandomGame" class="btn-primary small">🎲 RANDOM</button>
+          <div class="bank-pill">🪙 <span id="hubCoins">0</span></div>
+          <button id="hubMute" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        </div>
+      </header>
+
+      <div class="hub-controls">
+        <input id="hubSearch" class="hub-search" type="search" placeholder="Search 1,250+ games (e.g. Drift, SpellBee, SciQuest, 2048, Pong)..." />
+        <div id="hubCategories" class="hub-cats"></div>
+      </div>
+
+      <div id="hubMeta" class="hub-meta"></div>
+      <div id="hubGrid" class="hub-grid"></div>
+
+      <div id="hubPager" class="hub-pager">
+        <button id="btnPrevPage" class="btn-secondary small">◀ PREV</button>
+        <span id="pageInfo" class="page-info">Page 1 of 1</span>
+        <button id="btnNextPage" class="btn-secondary small">NEXT ▶</button>
+      </div>
+    </section>
+
+    <!-- Canvas for Canvas-based Games -->
+    <canvas id="gameCanvas" class="hidden"></canvas>
+
+    <!-- DOM Container for Grid/Puzzle/Quiz Games -->
+    <div id="domGameStage" class="dom-stage hidden"></div>
+
+    <!-- Shared Mini-Game Top Bar (Games 2-1000) -->
+    <header id="miniHud" class="mini-hud hidden">
+      <button id="btnBackHub" class="btn-secondary small">← HUB</button>
+      <div class="mini-title" id="miniTitle">GAME</div>
+      <div class="mini-stats">
+        <div class="stat-pill"><span class="stat-label">SCORE</span><span id="miniScore" class="stat-value">0</span></div>
+        <div class="stat-pill"><span class="stat-label">BEST</span><span id="miniBest" class="stat-value">0</span></div>
+        <button id="miniMute" class="icon-btn" title="Toggle Sound">🔊</button>
+      </div>
+    </header>
+
+    <!-- Shared Mini-Game Over Overlay -->
+    <section id="miniGameOver" class="overlay hidden">
+      <div class="modal-card compact">
+        <div id="miniRecordBadge" class="badge-tag record hidden">NEW BEST!</div>
+        <h2 id="miniOverTitle" class="crash-title">GAME OVER</h2>
+        <div class="summary-grid">
+          <div class="sum-item"><span>SCORE</span><strong id="miniFinalScore">0</strong></div>
+          <div class="sum-item"><span>COINS</span><strong id="miniEarnedCoins" class="gold">+0</strong></div>
+        </div>
+        <div class="btn-group">
+          <button id="btnMiniRetry" class="btn-primary">PLAY AGAIN</button>
+          <button id="btnMiniHub" class="btn-secondary">ARCADE HUB</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== APEX RUNNER (GAME 1) UI ==================== -->
+    <header id="hud" class="hidden">
+      <div class="hud-left">
+        <button id="btnCarHub" class="icon-btn" title="Back to Arcade Hub" aria-label="Arcade Hub">🏠</button>
+        <div class="stat-pill">
+          <span class="stat-label">SCORE</span>
+          <span id="hudScore" class="stat-value">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">DIST</span>
+          <span id="hudDist" class="stat-value">0m</span>
+        </div>
+        <div class="stat-pill coin-pill">
+          <span class="coin-icon">●</span>
+          <span id="hudCoins" class="stat-value">0</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="comboBadge" class="combo-badge hidden">
+          <span id="comboText">x2 COMBO</span>
+        </div>
+        <div id="powerupBar" class="powerup-bar"></div>
+      </div>
+
+      <div class="hud-right">
+        <div class="speed-pill">
+          <span id="hudSpeed" class="stat-value">120</span>
+          <span class="stat-unit">KM/H</span>
+        </div>
+        <button id="btnMute" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button id="btnPause" class="icon-btn" title="Pause" aria-label="Pause">⏸</button>
+      </div>
+    </header>
+
+    <div id="nitroContainer" class="nitro-container hidden">
+      <span class="nitro-label">NITRO [SPACE]</span>
+      <div class="nitro-track">
+        <div id="nitroFill" class="nitro-fill"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <div id="touchControls" class="touch-controls hidden">
+      <button id="touchLeft" class="touch-btn" aria-label="Steer Left">◀</button>
+      <button id="touchNitro" class="touch-btn nitro-touch" aria-label="Nitro Boost">⚡</button>
+      <button id="touchRight" class="touch-btn" aria-label="Steer Right">▶</button>
+    </div>
+
+    <section id="startScreen" class="overlay hidden">
+      <div class="modal-card">
+        <div class="badge-tag">ENDLESS HIGHWAY ARCADE</div>
+        <h1 class="game-title">APEX <span>RUNNER</span></h1>
+        <p class="subtitle">Dodge hurdles, pull near-misses, collect coins &amp; unleash Nitro with hyper-realistic mouse steering.</p>
+
+        <div class="high-score-row">
+          <div class="hs-box">
+            <span class="hs-label">BEST SCORE</span>
+            <span id="menuBestScore" class="hs-val">0</span>
+          </div>
+          <div class="hs-box">
+            <span class="hs-label">BANK</span>
+            <span id="menuCoins" class="hs-val gold">0 🪙</span>
+          </div>
+        </div>
+
+        <div class="controls-hint">
+          <span><kbd>MOUSE</kbd> Steer</span>
+          <span><kbd>←</kbd> <kbd>→</kbd> Keys</span>
+          <span><kbd>SPACE</kbd> Nitro</span>
+        </div>
+
+        <div class="btn-group">
+          <button id="btnStart" class="btn-primary">RACE NOW</button>
+          <button id="btnGarage" class="btn-secondary">GARAGE</button>
+          <button id="btnStartToHub" class="btn-ghost">← ARCADE HUB</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="garageScreen" class="overlay hidden">
+      <div class="modal-card wide">
+        <div class="modal-header">
+          <h2>GARAGE</h2>
+          <div class="bank-pill">🪙 <span id="garageCoins">0</span></div>
+        </div>
+        <div id="carList" class="car-grid"></div>
+        <div class="btn-group">
+          <button id="btnGarageBack" class="btn-secondary">BACK TO MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pauseScreen" class="overlay hidden">
+      <div class="modal-card compact">
+        <h2>PAUSED</h2>
+        <div class="btn-group vertical">
+          <button id="btnResume" class="btn-primary">RESUME</button>
+          <button id="btnRestartPause" class="btn-secondary">RESTART</button>
+          <button id="btnQuitPause" class="btn-ghost">MAIN MENU</button>
+          <button id="btnPauseHub" class="btn-ghost">ARCADE HUB</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameOverScreen" class="overlay hidden">
+      <div class="modal-card">
+        <div id="newRecordBadge" class="badge-tag record hidden">NEW HIGH SCORE!</div>
+        <h2 class="crash-title">WIPEOUT!</h2>
+        <div class="summary-grid">
+          <div class="sum-item"><span>SCORE</span><strong id="goScore">0</strong></div>
+          <div class="sum-item"><span>DISTANCE</span><strong id="goDist">0m</strong></div>
+          <div class="sum-item"><span>COINS EARNED</span><strong id="goCoins" class="gold">+0</strong></div>
+          <div class="sum-item"><span>NEAR MISSES</span><strong id="goNearMiss">0</strong></div>
+        </div>
+        <div class="btn-group">
+          <button id="btnRetry" class="btn-primary">RACE AGAIN</button>
+          <button id="btnGoGarage" class="btn-secondary">GARAGE</button>
+          <button id="btnGoMenu" class="btn-ghost">MENU</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+  <script src="engines.js"></script>
+  <script src="catalog1000.js"></script>
+  <script src="games.js"></script>
+</body>
+</html>
